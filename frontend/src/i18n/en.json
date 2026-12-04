@@ -1,0 +1,78 @@
+{
+  "nav": { "home": "Home", "services": "Services", "projects": "Projects", "about": "About Us", "contact": "Contact", "quote": "Request a Quote", "menu": "Menu", "skip": "Skip to content" },
+  "seo": {
+    "home": { "title": "Epik Solutions | Websites, Automation & IT Support in Windhoek", "description": "Websites, applications, AI automation, digital marketing and IT support for businesses in Windhoek and across Namibia." },
+    "services": { "title": "Services | Epik Solutions", "description": "Digital presence, visibility and marketing, business automation, IT support and cybersecurity." },
+    "projects": { "title": "Projects | Epik Solutions", "description": "Concept and demonstration projects from Epik Solutions." },
+    "about": { "title": "About Us | Epik Solutions", "description": "Epik Solutions is a technology partner helping Namibian businesses work smarter through technology." },
+    "contact": { "title": "Contact | Epik Solutions", "description": "Tell us about your project and request a quote from Epik Solutions in Windhoek." }
+  },
+  "hero": {
+    "label": "YOUR DIGITAL & TECHNOLOGY PARTNER",
+    "title": "Make Your Business Work Smarter. Look Sharper. Grow Stronger.",
+    "text": "From websites and applications to AI automation, digital marketing, and reliable IT support, we deliver technology solutions that help your business move forward.",
+    "primary": "Request a Quote", "secondary": "Explore Our Services",
+    "imageAlt": "A technology workspace", "floatA": "New enquiry received. Reply sent.", "floatB": "Easy to find on Google Maps"
+  },
+  "tools": { "title": "Built Around the Tools Your Business Already Uses." },
+  "services": {
+    "title": "What We Do", "pageTitle": "Technology Services for Your Business",
+    "intro": "Practical technology services in four areas, explained without the jargon.",
+    "learn": "Learn more", "request": "Request this service",
+    "items": [
+      { "title": "Digital Presence & Development", "text": "Websites and applications that build credibility and make it easy to get in touch.", "list": ["Business websites", "Booking and customer portals", "Web applications and dashboards"] },
+      { "title": "Digital Visibility & Marketing", "text": "Be found on Google and stay consistent on social media.", "list": ["Google Business Profile and Maps", "Social media management", "SEO and website maintenance"] },
+      { "title": "AI & Business Automation", "text": "Practical automation that cuts repetitive work.", "list": ["WhatsApp workflows", "Lead capture and follow-up", "Booking and email automation"] },
+      { "title": "IT Support & Cybersecurity", "text": "Reliable computers and sensible security.", "list": ["Windows and Linux setup", "Computer maintenance", "Security configuration and backups"] }
+    ]
+  },
+  "projects": {
+    "title": "Selected Projects", "intro": "Demonstration work built to show our approach. No client projects are shown yet.",
+    "concept": "Concept project", "all": "See all projects",
+    "items": [
+      { "title": "Barbershop booking site", "text": "One-page site with WhatsApp contact and a booking request form." },
+      { "title": "Clinic website", "text": "Multi-page site with services, Google Maps and an enquiry form." },
+      { "title": "WhatsApp lead flow", "text": "Automated replies and lead capture for a small business." }
+    ]
+  },
+  "process": {
+    "title": "How We Work",
+    "steps": [
+      { "title": "Discovery", "text": "We learn your business and define the goals." },
+      { "title": "Strategy & Planning", "text": "We choose the right solution and plan the work." },
+      { "title": "Design & Development", "text": "We design the experience and build it." },
+      { "title": "Testing & Refinement", "text": "We check usability, speed and functionality." },
+      { "title": "Launch & Delivery", "text": "We deploy once hosting and access are in place." },
+      { "title": "Support & Growth", "text": "Ongoing maintenance and improvements." }
+    ]
+  },
+  "pricing": {
+    "title": "Pricing & Packages", "from": "From", "once": "one-time project fee", "cta": "Get a Quote",
+    "note": "Prices are starting estimates in Namibian Dollars. Hosting, domains, third-party subscriptions, and custom functionality are quoted separately.",
+    "plans": {
+      "start": { "name": "Epik Start", "who": "Barbershops, salons and independent professionals", "items": ["One-page responsive website", "Contact form and WhatsApp", "Basic technical and on-page SEO"] },
+      "business": { "name": "Epik Business", "who": "Clinics, agencies, restaurants and established service providers", "items": ["Up to five pages", "Google Maps and analytics", "Projects or portfolio page"] },
+      "growth": { "name": "Epik Growth", "who": "Hotels, tourism operators and multi-location companies", "items": ["Everything in Epik Business", "Up to eight pages and advanced forms", "One online booking integration", "English and Portuguese structure"] }
+    }
+  },
+  "cta": { "title": "Ready to Take Your Business Further?", "text": "Let’s discuss your ideas and find the right technology solution for your business.", "button": "Let’s Talk About Your Project" },
+  "about": {
+    "title": "Technology Should Make Business Better.", "storyTitle": "Our Story", "story": "",
+    "missionTitle": "Our Mission", "mission": "To provide accessible, practical, and effective technology solutions that help businesses improve their digital presence and operations.",
+    "visionTitle": "Our Vision", "vision": "To become a trusted technology partner for businesses in Namibia and beyond, delivering innovative solutions that create long-term value.",
+    "valuesTitle": "Our Core Values", "values": ["Innovation", "Reliability", "Transparency", "Creativity", "Continuous improvement", "Customer-focused solutions"],
+    "whyTitle": "Why Choose Epik Solutions?", "why": "One partner across several disciplines: practical problem-solving, integrated services and time spent understanding what each client needs.",
+    "cta": "Let’s Build Something Better Together."
+  },
+  "contact": {
+    "title": "Have a Project in Mind?", "text": "Tell us what you’re working on. We’ll help you identify the right solution.",
+    "infoTitle": "Contact details", "email": "Email", "phone": "Phone", "address": "Address", "hours": "Hours", "whatsappCta": "Chat on WhatsApp"
+  },
+  "form": {
+    "name": "Full name", "email": "Email address", "phone": "Phone number", "business": "Business name", "service": "Service of interest",
+    "budget": "Approximate budget", "message": "Project description", "optional": "(optional)", "choose": "Choose a service", "other": "Other",
+    "send": "Send enquiry", "sending": "Sending…", "success": "Thank you. We’ll get back to you soon.", "failure": "Something went wrong. Please try again.",
+    "errors": { "required": "This field is required.", "email": "Enter a valid email address." }
+  },
+  "footer": { "text": "Epik Solutions is a technology partner for businesses in Windhoek and across Namibia.", "services": "Services", "rights": "All rights reserved." }
+}
