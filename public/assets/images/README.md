@@ -1,6 +1,7 @@
 # Local image assets
 
-- `hero-placeholder.webp`: 1920 × 1080 temporary background. Artwork extracted from the user-supplied Home design reference; the low-resolution source is intentionally replaceable. Use an approved, higher-resolution final image before public release. The artwork sits on the right so text remains legible on the left.
+- `home-hero-installation.webp`: 2200 × 1800 photograph of a blue light installation, by [Martin on Unsplash](https://unsplash.com/photos/people-watching-blue-laser-light-installation-_GZqrVAFpAY), used under the Unsplash License. The image is positioned on the right and covered by a dark gradient for headline contrast. Replace the path in `src/data/site.js` to try another photograph.
+- `hero-placeholder.webp`: the former artwork from the supplied Home reference, kept as a local fallback.
 - `social-placeholder.webp`: 1200 × 630 temporary social image, extracted from the same reference. Replace with a final social cover.
 
 Change paths in `src/data/site.js`. Keep the same path to replace an image without changing code.

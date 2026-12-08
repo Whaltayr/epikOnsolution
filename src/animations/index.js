@@ -52,7 +52,7 @@ function initTeamWord(hero) {
   const word = hero?.querySelector(".epik-word");
   if (!word) return () => {};
   const defaultColor = getComputedStyle(word).color;
-  const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--blue").trim();
+  const accentColor = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
   let active = true;
   let timeline;
   let trigger;

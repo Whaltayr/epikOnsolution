@@ -1,6 +1,6 @@
 # Epik Solutions
 
-Website bilingue, construído a partir das referências fornecidas para Início, Sobre nós, Serviços, Portefólio e Contacto. Inclui uma página informativa de privacidade. O código usa Vite, JavaScript modular, CSS, GSAP/ScrollTrigger, SplitType, Flip e ícones Lucide. Não necessita de React, base de dados ou servidor de aplicação.
+Website bilingue, construído a partir das referências fornecidas para Início, Sobre nós, Serviços, Portefólio e Contacto. Inclui uma página informativa de privacidade. O código usa Vite, JavaScript modular, CSS, GSAP/ScrollTrigger, SplitType, Flip, Lenis e ícones Lucide. O fundo WebGL da homepage carrega React apenas nessa página. Não necessita de base de dados nem servidor de aplicação.
 
 ## Instalar e executar
 
@@ -40,6 +40,11 @@ epik-solutions/
       contact.js
       privacy.js
     animations/index.js      GSAP, ScrollTrigger e opções de movimento
+    animations/smooth-scroll.js Lenis e ligação ao ScrollTrigger
+    animations/hero-topography.js Carregamento do fundo interativo da homepage
+    animations/topography-fallback.js Versão 2D para dispositivos sem WebGL
+    components/Topography.jsx Fundo WebGL fornecido pelo utilizador
+    components/Topography.css Estilos do canvas WebGL
     styles/
       tokens.css             Cores, fontes, espaçamento e durações CSS
       main.css               Layouts, componentes e breakpoints
@@ -61,6 +66,7 @@ epik-solutions/
   vite.config.js
   package.json
   package-lock.json
+  THIRD_PARTY_NOTICES.md      Atribuição do componente Topography
   dist/                      Resultado do build
 ```
 
@@ -79,6 +85,7 @@ Os HTML em `en/`, `pt/`, `index.html` e `404.html` são gerados. Edita os módul
 | Cores, largura máxima, espaços e fontes                    | `src/styles/tokens.css`                  |
 | Disposição específica de uma página                        | `src/pages/` e `src/styles/main.css`     |
 | Duração, easing e intensidade do parallax                  | `src/animations/index.js`                |
+| Cores e movimento do fundo da homepage                     | `src/animations/hero-topography.js` e `src/animations/topography-fallback.js` |
 
 Os conteúdos são objetos JavaScript para permitir listas e blocos estruturados. Os poucos `<br>` nos títulos definem quebras artísticas da referência e podem ser removidos. Não introduzas conteúdo de utilizadores nestes templates sem o escapar.
 
@@ -90,11 +97,13 @@ O seletor mantém a página, os parâmetros do pedido e a âncora. A preferênci
 
 O botão junto ao seletor de idioma alterna entre o tema escuro e o claro. A escolha fica em `localStorage` com a chave `epik-theme` e é aplicada antes de carregar o CSS para evitar flashes ao abrir outra página. As cores dos dois temas estão em `src/styles/tokens.css`; os ajustes de componentes e a transição estão no fim de `src/styles/main.css`. Os heroes e cartões com fotografia mantêm uma camada escura para preservar a legibilidade. A troca usa View Transitions quando disponível e reduz o movimento conforme a preferência do sistema.
 
+A identidade de cor usa azul-marinho `#0A192F` no fundo, azul `#0E2240` nos cartões, laranja `#F1903F` nas ações, `#F8B878` no hover, bege `#E8D9C0` e texto claro `#F7F1E6`. Os títulos usam Sora; o texto corrido continua em Inter. A palavra EPIK no hero mantém o ciclo das sete fontes da equipa. No tema claro, o texto de destaque usa um laranja mais escuro para conservar o contraste, enquanto os botões mantêm o laranja da marca.
+
 ## Imagens
 
-A imagem principal e a imagem social são placeholders locais extraídos da referência fornecida, não imagens finais de marca. A arte de origem tem resolução limitada. Substitui-as antes do lançamento público.
+A imagem principal é uma fotografia ilustrativa, não representa um projeto ou a equipa da EPIK. A imagem social ainda é um placeholder da referência fornecida. Substitui-a antes do lançamento público.
 
-- Hero: `public/assets/images/hero-placeholder.webp`, 1920 × 1080. Mantém espaço escuro à esquerda para o texto. A imagem cobre o fundo da secção e tem margem vertical para o parallax.
+- Hero: o componente Topography fornecido para esta página anima linhas em WebGL2. Quando o WebGL não termina o primeiro desenho, uma versão 2D mostra linhas animadas com as cores da EPIK. `public/assets/images/home-hero-installation.webp`, 2200 × 1800, fica visível até a animação estar pronta e permanece como alternativa para movimento reduzido. A fotografia da instalação de luz azul é de [Martin no Unsplash](https://unsplash.com/photos/people-watching-blue-laser-light-installation-_GZqrVAFpAY), sob licença Unsplash. A arte anterior continua disponível em `hero-placeholder.webp`.
 - Open Graph: `public/assets/images/social-placeholder.webp`, 1200 × 630.
 - Projetos: as 18 capturas reais dos heroes ficam em `public/assets/images/projects/`, em WebP. A grelha usa a proporção das capturas (1338:929); o lightbox mantém a imagem completa. Edita `projects[].image` em `src/data/projects.js`. Podes adicionar `images`, `objectives` e `services` ao objeto do projeto para o lightbox mostrar mais conteúdo.
 - Arte experimental: `public/assets/images/art/` contém imagens WebP e uma textura pequena de grão. Os caminhos centrais estão em `site.images.art`. `serviceWeb`, `serviceMarketing` e `serviceTechnology` são fundos dos cartões e miniaturas do hero de Serviços; `servicesHero` é o fundo com parallax desse hero; `connections` é o fundo com parallax da secção de países. As faixas finais usam `sculpture` sem parallax. As imagens geradas são exemplos substituíveis, enquanto as capturas do portfólio representam os projetos reais.
@@ -102,9 +111,9 @@ A imagem principal e a imagem social são placeholders locais extraídos da refe
 - Fotografias de Serviços: `public/assets/images/services/`. O hero mostra [um profissional a trabalhar num ecrã, Mahmudul Hasan](https://unsplash.com/photos/man-working-on-a-computer-at-a-desk-_ITadYbx6Ls). Os cartões usam [interface visual, Dharmik Moradiya](https://unsplash.com/photos/laptop-screen-displays-four-button-style-options-I_8_KJBWAV4), [análise de marketing, Stephen Dawson](https://unsplash.com/photos/turned-on-monitoring-screen-qwtCeJ5cLYs) e [desenvolvimento, Nat](https://unsplash.com/photos/laptop-with-code-on-dark-desk-3JTi3cg1s0Y). A primeira imagem da secção de processo é [um esboço, Kelly Sikkema](https://unsplash.com/photos/a-person-writing-on-a-piece-of-paper-UNrva7h5jkY); as demais reutilizam as imagens dos cartões. Todas foram obtidas nas respetivas páginas com indicação de licença Unsplash. Os caminhos estão em `site.images.art` e podem ser substituídos sem alterar a estrutura.
 - Fotografias da página About: `public/assets/images/about/`. O hero usa [planeamento de projeto, airfocus](https://unsplash.com/photos/people-collaborating-on-project-plan-v89zhr0iBFY) e a secção de abordagem usa [colaboração no escritório, Vitaly Gariev](https://unsplash.com/photos/two-colleagues-collaborating-on-a-laptop-in-office-4edOy1dya1c), identificada como fotografia ilustrativa. A galeria de locais mostra [dunas da Namíbia, JP Desvigne](https://unsplash.com/photos/aerial-view-photography-of-desert-cYfnzLLmDlI), [Luanda, Shawn Clark](https://unsplash.com/photos/a-cityscape-is-under-a-cloudy-blue-sky-P84xh3q3ccE) e [Lisboa, Felicia Varzari](https://unsplash.com/photos/yellow-tram-on-a-street-in-lisbon-portugal-jF_7Fr2izAQ). Estas imagens são locais ilustrados e não fotografias da equipa ou dos escritórios da Epik. Os caminhos podem ser substituídos em `site.images.art`.
 
-O lightbox ocupa todo o ecrã. O nome, a descrição e os serviços ficam sobre a parte inferior da imagem, com o botão de fechar isolado no canto superior. Um pequeno gesto de scroll troca logo de projeto, tal como um gesto vertical no ecrã tátil; as setas e os botões da vista também permitem a navegação. A linha inferior indica a posição na galeria. A máscara SVG em grelha aparece durante a transição. O movimento e o parallax param com `prefers-reduced-motion: reduce`. A navegação interna usa View Transitions CSS quando o navegador suporta a API e conserva o scroll nativo, sem uma biblioteca adicional para controlar a rolagem.
+O lightbox ocupa todo o ecrã. O nome, a descrição e os serviços ficam sobre a parte inferior da imagem, com o botão de fechar isolado no canto superior. Um pequeno gesto de scroll troca logo de projeto, tal como um gesto vertical no ecrã tátil; as setas e os botões da vista também permitem a navegação. A linha inferior indica a posição na galeria. A máscara SVG em grelha aparece durante a transição. O movimento e o parallax param com `prefers-reduced-motion: reduce`. A navegação interna usa View Transitions CSS quando o navegador suporta a API. Lenis suaviza apenas a roda do rato com uma interpolação curta e conserva a distância de scroll; no toque, a rolagem é nativa. O menu e o lightbox suspendem o Lenis enquanto estão abertos. A preferência por movimento reduzido é respeitada.
 
-O hero é decorativo, com `alt=""`, `fetchpriority="high"` e preload. As imagens opcionais dos projetos têm descrição traduzida, dimensões reservadas e lazy loading. Os restantes gráficos são CSS; os ícones são importados da biblioteca Lucide. Não há caminhos SVG escritos nos componentes.
+O hero é decorativo, com `alt=""`, `fetchpriority="high"` e preload da fotografia alternativa. A animação inicia apenas na homepage, pausa fora do ecrã e é removida ao sair da página. As imagens opcionais dos projetos têm descrição traduzida, dimensões reservadas e lazy loading. Os ícones são importados da biblioteca Lucide. Não há caminhos SVG escritos nos componentes de interface.
 
 ## Formulário de contacto
 
@@ -167,6 +176,7 @@ Os totais `100` clientes, `60` projetos e `7` membros estão centralizados em `s
 - O painel suporta objetivos, serviços, imagem principal e imagens adicionais opcionais, URL real, anterior/seguinte e teclado.
 - `prefers-reduced-motion` desativa as animações e o scroll suave.
 - `gsap.matchMedia().revert()` limpa animações e ScrollTriggers ao sair da página.
+- Lenis partilha o ticker do GSAP com ScrollTrigger; os links de âncora funcionam e a inércia é interrompida nas mudanças de página. Ajusta `lerp` em `src/animations/smooth-scroll.js` para alterar a suavidade, sem mudar a velocidade da roda.
 - Navegação por teclado, skip link, foco visível e labels de formulário.
 - Menu móvel com Escape, controlo de foco e conteúdo de fundo inerte.
 - Fontes Inter servidas localmente, sem pedidos ao Google Fonts.

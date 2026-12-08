@@ -26,6 +26,8 @@ import { translations } from "./render.js";
 import { site, href } from "./data/site.js";
 import { eyebrow, button, escapeHTML, icon } from "./components/ui.js";
 import { initAnimations, refreshAnimations, Flip } from "./animations/index.js";
+import { mountHeroTopography } from "./animations/hero-topography.js";
+import { smoothScroll, syncScrollLock } from "./animations/smooth-scroll.js";
 import { gsap } from "gsap";
 import { gridMask } from "./components/mask.js";
 const icons = {
@@ -53,6 +55,7 @@ const icons = {
 };
 const drawIcons = () => createIcons({ icons, attrs: { "stroke-width": 1.6 } });
 function initializePage({ entrance = true } = {}) {
+const unmountTopography = mountHeroTopography();
 const lang = document.documentElement.lang;
 const t = translations[lang] || translations.en;
 drawIcons();
@@ -62,7 +65,7 @@ if (themeToggle) {
   const setTheme = (mode) => {
     document.documentElement.dataset.theme = mode;
     themeToggle.setAttribute("aria-checked", String(mode === "light"));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "light" ? "#f2f6f8" : "#0a0f15");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", mode === "light" ? "#f7f1e6" : "#0a192f");
     try { localStorage.setItem("epik-theme", mode); } catch {}
   };
   themeToggle.setAttribute("aria-checked", String(document.documentElement.dataset.theme === "light"));
@@ -146,6 +149,7 @@ function setMenu(open) {
   menuButton.setAttribute("aria-expanded", String(open));
   menuButton.setAttribute("aria-label", open ? t.nav.close : t.nav.menu);
   document.body.classList.toggle("menu-open", open);
+  syncScrollLock();
   document.querySelector("main").inert = open;
   document.querySelector("footer").inert = open;
 }
@@ -324,6 +328,7 @@ function openProject(trigger) {
   dialog.showModal();
   if (state && panel) modalTween = Flip.from(state, { targets: panel, duration: 0.62, ease: "power3.inOut", absolute: true, scale: true });
   document.body.classList.add("dialog-open");
+  syncScrollLock();
   dialog.querySelector(".dialog-close")?.focus({ preventScroll: true });
 }
 function closeProject() {
@@ -337,6 +342,7 @@ function closeProject() {
   const state = !reducedMotion() && panel && Flip.getState(panel);
   dialog.close();
   document.body.classList.remove("dialog-open");
+  syncScrollLock();
   if (state && dialogCard?.isConnected) modalTween = Flip.from(state, { targets: dialogCard, duration: 0.48, ease: "power3.inOut", absolute: true, scale: true });
   dialogTrigger?.focus({ preventScroll: true });
 }
@@ -426,6 +432,7 @@ dialog?.addEventListener("keydown", event => {
 dialog?.addEventListener("close", () => {
   resetInput();
   document.body.classList.remove("dialog-open");
+  syncScrollLock();
   dialogTrigger?.focus({ preventScroll: true });
 });
 const form = document.querySelector(".enquiry-form");
@@ -515,7 +522,7 @@ if (form) {
   });
 }
 
-return () => { stopMagnetic(); processObserver?.disconnect(); resetInput(); changeTween?.kill(); modalTween?.kill(); cleanup(); };
+return () => { unmountTopography(); stopMagnetic(); processObserver?.disconnect(); resetInput(); changeTween?.kill(); modalTween?.kill(); cleanup(); };
 }
 
 let pageEvents = new AbortController();
@@ -567,10 +574,12 @@ async function navigate(url, { historyNavigation = false } = {}) {
     // Imported nodes leave their parsed document; keep the cached template intact.
     const doc = template.cloneNode(true);
     const updatePage = () => {
+      smoothScroll.reset();
       if (!historyNavigation) history.pushState(null, "", url.href);
       pageEvents.abort();
       cleanupAnimations();
       document.body.classList.remove("menu-open", "dialog-open");
+      syncScrollLock();
       document.querySelector("main").inert = false;
       document.querySelector("footer").inert = false;
       updateMetadata(doc);
@@ -600,9 +609,11 @@ async function navigate(url, { historyNavigation = false } = {}) {
       document.querySelector(".skip-link")?.replaceWith(doc.querySelector(".skip-link"));
       pageEvents = new AbortController();
       cleanupAnimations = initializePage({ entrance: false });
+      smoothScroll.resize();
       const target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
-      if (target) target.scrollIntoView({ behavior: "instant" });
-      else scrollTo({ top: historyNavigation ? (scrollPositions.get(url.href) ?? 0) : 0, behavior: "instant" });
+      smoothScroll.scrollTo(target || (historyNavigation ? (scrollPositions.get(url.href) ?? 0) : 0), {
+        immediate: true, force: true, offset: target ? -100 : 0,
+      });
       document.querySelector("main")?.setAttribute("tabindex", "-1");
       document.querySelector("main")?.focus({ preventScroll: true });
       refreshAnimations();
@@ -642,7 +653,7 @@ document.addEventListener("pointerover", event => {
   if (sitePage(url) && url.pathname !== location.pathname) getPage(url).catch(() => {});
 });
 window.addEventListener("popstate", () => navigate(new URL(location.href), { historyNavigation: true }));
-window.addEventListener("pagehide", () => { pageEvents.abort(); cleanupAnimations(); });
+window.addEventListener("pagehide", () => { pageEvents.abort(); cleanupAnimations(); smoothScroll.stop(); });
 window.addEventListener("pageshow", event => {
-  if (event.persisted) { pageEvents = new AbortController(); cleanupAnimations = initializePage({ entrance: false }); }
+  if (event.persisted) { pageEvents = new AbortController(); cleanupAnimations = initializePage({ entrance: false }); syncScrollLock(); smoothScroll.resize(); }
 });

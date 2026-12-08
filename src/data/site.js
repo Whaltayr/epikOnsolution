@@ -7,7 +7,7 @@ export const site = {
   contact: { email: "", phone: "", bookingUrl: "", formEndpoint: "" },
   social: { instagram: "", linkedin: "" },
   images: {
-    hero: "/assets/images/hero-placeholder.webp",
+    hero: "/assets/images/home-hero-installation.webp",
     social: "/assets/images/social-placeholder.webp",
     art: {
       wave: "/assets/images/art/contour-wave.webp",
