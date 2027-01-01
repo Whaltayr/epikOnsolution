@@ -4,7 +4,12 @@ export const site = {
   name: "Epik Solutions",
   origin: "https://epik-solutions-studio.fusion16.chatgpt.site",
   defaultLanguage: "en",
-  contact: { email: "", phone: "", bookingUrl: "", formEndpoint: "" },
+  contact: {
+    email: "",
+    phone: "+264 81 664 4475",
+    bookingUrl: "",
+    formEndpoint: "",
+  },
   social: { instagram: "", linkedin: "" },
   images: {
     hero: "/assets/images/home-hero-installation.webp",

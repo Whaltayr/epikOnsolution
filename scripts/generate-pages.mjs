@@ -2,6 +2,11 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { renderPage, translations } from "../src/render.js";
 import { site, routes, href } from "../src/data/site.js";
 import { escapeHTML } from "../src/components/ui.js";
+
+// if (process.env.NODE_ENV === "development") {
+//   throw new Error("Page generation is disabled during development.");
+// }
+
 const source = "/src/main.js";
 // Runs before the stylesheet is parsed so a saved light preference cannot flash dark.
 const themeBoot = `<script>try{if(localStorage.getItem("epik-theme")==="light"){document.documentElement.dataset.theme="light";document.querySelector('meta[name="theme-color"]')?.setAttribute("content","#f7f1e6")}}catch{}</script>`;
