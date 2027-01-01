@@ -5,7 +5,7 @@ export const site = {
   origin: "https://epik-solutions-studio.fusion16.chatgpt.site",
   defaultLanguage: "en",
   contact: {
-    email: "",
+    email: "epiksolutionsone@gmail.com ",
     phone: "+264 81 664 4475",
     bookingUrl: "",
     formEndpoint: "",
