@@ -318,6 +318,7 @@ body[data-page="home"] .site-header {
 }
 .desktop-nav > a {
   font-size: 13px;
+  font-weight: 600;
   color: var(--muted);
   position: relative;
   padding-block: 10px;
